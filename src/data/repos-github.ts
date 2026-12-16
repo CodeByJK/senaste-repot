@@ -5,7 +5,7 @@ export const reposGithub: RepoSource = {
   async getRepos(login) {
     try {
       const response = await fetch(
-        `https://api.github.com/users/${login}/repos`,
+       `/.netlify/functions/repos?login=${encodeURIComponent(login)}`
       );
 
       if (!response.ok) {

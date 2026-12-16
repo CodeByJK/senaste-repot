@@ -27,7 +27,7 @@ form.addEventListener("submit", async (event) => {
 
   try {
     result.textContent = "Hämtar repositories...";
-    
+
     const repos = await source.getRepos(login);
 
     render(result, latest(repos));
