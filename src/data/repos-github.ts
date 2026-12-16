@@ -1,9 +1,5 @@
 import type { RepoSource } from "../domain/ports";
-
-type GitHubRepo = {
-  name: string;
-  pushed_at: string;
-};
+import { isGitHubRepo } from "./validate-repos";
 
 export const reposGithub: RepoSource = {
   async getRepos(login) {
@@ -16,7 +12,12 @@ export const reposGithub: RepoSource = {
         throw new Error("Kunde inte hämta repositories");
       }
 
-      const data: GitHubRepo[] = await response.json();
+      const data: unknown = await response.json();
+
+
+      if (!Array.isArray(data) || !data.every(isGitHubRepo)) {
+        throw new Error("Ogiltigt repository-format från GitHub");
+      }
 
       return data.map((repo) => ({
         name: repo.name,
