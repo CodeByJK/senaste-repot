@@ -1,5 +1,6 @@
 import './style.css';
-import { reposFake } from './data/repos-fake';
+// import { reposFake } from './data/repos-fake';
+import { reposGithub } from './data/repos-github';
 import { latest } from './domain/repo';
 import { render } from './ui/render';
 
@@ -16,7 +17,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 const form = document.querySelector<HTMLFormElement>('#form')!;
 const result = document.querySelector<HTMLParagraphElement>('#result')!;
 
-const source = reposFake;
+// const source = reposFake;
+const source = reposGithub;
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
